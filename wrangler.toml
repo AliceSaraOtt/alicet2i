@@ -1,0 +1,10 @@
+name = "alicet2i"
+main = "src/index.js"
+compatibility_date = "2024-03-20"
+
+# 使用 Cloudflare Workers 的静态资产托管功能，自动提供 public 目录下的文件
+assets = { directory = "./public/" }
+
+# 绑定 AI 服务，使其在 env.AI 中可用
+[ai]
+binding = "AI"

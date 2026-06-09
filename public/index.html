@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alice T2I - 智能文生图</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <main class="container">
+        <header>
+            <h1>✨ Alice T2I</h1>
+            <p class="subtitle">让 AI 为你绘制创意画作 · 支持中英文智能增强</p>
+        </header>
+        
+        <div class="layout-grid">
+            <!-- 左侧控制台 -->
+            <section class="control-panel">
+                <div class="form-group">
+                    <label for="modelSelect">🔮 引擎选择</label>
+                    <div class="select-wrapper">
+                        <select id="modelSelect" class="model-select">
+                            <option value="@cf/black-forest-labs/flux-1-schnell">FLUX.1-schnell (当前最强·超高画质)</option>
+                            <option value="@cf/stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL Base 1.0 (经典高质量)</option>
+                            <option value="@cf/bytedance/stable-diffusion-xl-lightning">Stable Diffusion XL Lightning (极速出图)</option>
+                            <option value="@cf/lykon/dreamshaper-8-lcm">Dreamshaper 8 LCM (动漫/艺术风格)</option>
+                            <option value="@cf/runwayml/stable-diffusion-v1-5">Stable Diffusion v1.5 (老牌经典模型)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="promptInput">✅ 正面提示词 (想画什么)</label>
+                    <textarea id="promptInput" placeholder="支持中文输入！例如：一个真实的中国性感美女在海边沙滩弹钢琴，夕阳西下，高画质，电影感..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="negativePromptInput">❌ 负面提示词 (不想出现什么)</label>
+                    <textarea id="negativePromptInput" class="textarea-secondary" placeholder="同样支持中文！例如：模糊，多余的手指，卡通，动画，低质量..."></textarea>
+                    <small class="hint-text">提示：FLUX 模型通常不需要负面提示，SD 系列模型效果受负面提示影响明显。</small>
+                </div>
+
+                <button id="generateBtn" class="btn-primary">
+                    <span class="btn-text">开始生成图片</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </section>
+            
+            <!-- 右侧展示区 -->
+            <section class="result-panel">
+                <div id="resultArea" class="result-area">
+                    <div class="empty-state">
+                        <span class="icon">🖼️</span>
+                        <p>生成的惊艳画作将展示在这里</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <script src="/app.js"></script>
+</body>
+</html>
